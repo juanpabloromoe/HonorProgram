@@ -1,27 +1,19 @@
-# Programa de Honores: pronóstico de demanda e inventarios
+# Honors Program: demand forecasting for inventory optimization
 
-Repositorio del proyecto. Semestre 1: métodos clásicos y teoría de inventarios, **sin aprendizaje automático**.
+Semester 1: classical forecasting methods and inventory theory. No machine learning.
 
-## Estructura
-| Ruta | Contenido |
+| Path | Contents |
 |---|---|
-| `notebooks/01_bimbo_pronosticos_base.ipynb` | Entregable de cómputo: descripción de la base, 10 series, ventana de prueba, ingenuo, ingenuo estacional, suavizamiento exponencial, MAE/MAPE/RMSE |
-| `src/pronosticos.py` | Métodos implementados desde las ecuaciones del cap. 20 (Hillier & Lieberman) |
-| `src/metricas.py` | MAE, RMSE, MAPE y costo asimétrico |
-| `src/datos.py` | Carga y agregación de `train.csv` |
-| `tests/` | Pruebas: un ejemplo calculado a mano y comparación exacta contra `statsmodels` |
-| `data/` | Instrucciones para descargar los datos (no se versionan) |
-| `docs/fichas/` | Fichas de los tres artículos |
-| `docs/fuentes_de_datos.md` | Una página sobre tres fuentes de datos |
-| `docs/pregunta_de_investigacion.md` | Primer intento de pregunta |
-| `docs/notas/` | Notas de estudio de las secciones 20.7 y 19.6 |
+| `notebooks/01_m5_baseline_forecasts.ipynb` | Computing deliverable: Walmart M5 data, description, ten series, test window, naive / seasonal naive / exponential smoothing (hand-coded from Ch. 20 and checked against `statsmodels`), MAE / MAPE / RMSE |
+| `docs/article_cards/` | One-page cards for the three assigned articles |
+| `docs/data_sources.md` | One page on three possible data sources |
+| `docs/research_question.md` | First attempt at a research question, in one sentence |
 
-## Cómo correrlo
+## Running the notebook
 ```
 pip install -r requirements.txt
-pytest -q                       # verifica las implementaciones
-jupyter lab notebooks/01_bimbo_pronosticos_base.ipynb   # Run All
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_m5_baseline_forecasts.ipynb
 ```
-Antes hay que poner los datos en `data/raw/` (ver `data/README.md`).
+It downloads the data (~50 MB) to `data/raw/` on the first run and takes about a minute.
 
-Los problemas a mano (punto 3 del reporte inicial) se entregan escaneados por separado.
+The six hand-solved textbook problems are submitted separately as scans.
